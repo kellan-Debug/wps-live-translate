@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>实时译注</title>
+    <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+    <div id="wltApp">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand">
+                    <div class="brand-mark">译</div>
+                    <div class="brand-copy">
+                        <div class="brand-title">实时译注</div>
+                        <div class="brand-sub">WPS 文字 · 边写边译</div>
+                    </div>
+                </div>
+
+                <div id="statusPill" class="status-pill tone-idle" title="当前译注状态">
+                    <span class="status-dot"></span>
+                    <span id="statusText">正在启动…</span>
+                </div>
+
+                <div class="top-actions">
+                    <button id="btnInsert" class="btn btn-primary" disabled title="把当前译文插入到英文段落的下方">插入到正文</button>
+                    <button id="btnCopy" class="btn" disabled title="复制当前译文">复制</button>
+                    <button id="btnPause" class="btn" title="暂停或继续实时翻译">暂停</button>
+                    <button id="btnSettings" class="icon-btn" title="翻译设置" aria-label="翻译设置">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3.2"></circle>
+                            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="stage">
+            <section class="source-block" aria-label="英文原文">
+                <div class="row-meta">
+                    <span class="tag source">原文</span>
+                    <span class="lang">EN</span>
+                    <span class="meta-right">光标所在段落</span>
+                </div>
+                <div id="sourceText" class="source-text placeholder">在文档的英文段落中输入，中文译文会实时出现在下方…</div>
+            </section>
+
+            <section class="translation-block" aria-label="中文译文">
+                <div class="row-meta">
+                    <span class="tag target">译文</span>
+                    <span class="lang">中文</span>
+                    <span id="providerBadge" class="engine-badge"> MyMemory 免费 </span>
+                </div>
+                <div id="translationText" class="translation-text placeholder">中文译文会实时显示在这里</div>
+                <div id="errorBox" class="error-box" role="alert" hidden>
+                    <span id="errorText"></span>
+                    <button id="btnRetry" class="link-btn" type="button">重试</button>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <div id="settingsLayer" class="settings-layer" hidden>
+            <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+                <div class="settings-head">
+                    <div>
+                        <div class="eyebrow">翻译设置</div>
+                        <h2 id="settingsTitle">选择适合你的翻译引擎</h2>
+                    </div>
+                    <button id="btnCloseSettings" class="icon-btn" title="关闭设置" aria-label="关闭设置">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="settings-body">
+                    <div class="field-grid">
+                        <label class="field">
+                            <span class="field-label">翻译引擎</span>
+                            <select id="selProvider">
+                                <option value="mymemory">MyMemory 免费翻译（免配置）</option>
+                                <option value="ai">DeepSeek / OpenAI 兼容接口（质量更高）</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span class="field-label">停顿多久后开始翻译</span>
+                            <select id="selDebounce">
+                                <option value="400">0.4 秒（更灵敏）</option>
+                                <option value="700">0.7 秒（推荐）</option>
+                                <option value="1100">1.1 秒（更省额度）</option>
+                                <option value="1600">1.6 秒（长句）</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span class="field-label">翻译方向</span>
+                            <input type="text" value="English → 简体中文" disabled>
+                        </label>
+                    </div>
+
+                    <div id="aiFields" class="ai-fields" hidden>
+                        <label class="field field-wide">
+                            <span class="field-label">API Base URL</span>
+                            <input id="inpBaseUrl" type="text" spellcheck="false" autocomplete="off" placeholder="https://api.deepseek.com">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">模型</span>
+                            <input id="inpModel" type="text" spellcheck="false" autocomplete="off" placeholder="deepseek-chat">
+                        </label>
+                        <label class="field field-wide">
+                            <span class="field-label">API Key</span>
+                            <input id="inpApiKey" type="password" spellcheck="false" autocomplete="off" placeholder="sk-…">
+                        </label>
+                        <div class="field-hint">
+                            API Key 只保存在本机的 WPS 加载项存储中；翻译请求从本机直接发送到你填写的接口，不经过第三方服务器。DeepSeek 官方接口支持此加载项跨域调用；其它兼容接口需允许跨域并兼容 <code>/chat/completions</code>。
+                        </div>
+                    </div>
+
+                    <div id="freeNote" class="provider-note">
+                        <strong>免费方案：</strong>使用 MyMemory 免费翻译接口，无需注册或密钥，每天有免费字数额度。当前段落的英文会发送给 MyMemory 进行翻译；短句翻译足够，长段落或专业文本建议改用 AI 引擎。
+                    </div>
+                    <div id="aiNote" class="provider-note" hidden>
+                        <strong>AI 方案：</strong>使用 DeepSeek 对话接口（或兼容的 OpenAI 风格接口）翻译，译文更自然、更懂上下文。在 DeepSeek 开放平台创建 API Key 后填在上方即可；费用由对应平台按用量计费。
+                    </div>
+                </div>
+
+                <div class="settings-foot">
+                    <div id="settingsMsg" class="settings-msg" aria-live="polite"></div>
+                    <div class="foot-actions">
+                        <button id="btnTest" class="btn" type="button">测试连接</button>
+                        <button id="btnSaveSettings" class="btn btn-primary" type="button">保存并关闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="../js/util.js"></script>
+    <script type="text/javascript" src="taskpane.js"></script>
+</body>
+</html>
