@@ -1,0 +1,8 @@
+{
+  "name": "WpsLiveTranslate",
+  "version": "1.0.0",
+  "description": "WPS 文字实时译注加载项：输入英文，在窗口底部的译注面板中实时查看中文译文，并可一键插入原文下方。",
+  "addonType": "wps",
+  "author": "",
+  "license": "MIT"
+}

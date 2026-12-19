@@ -1,0 +1,14 @@
+# local development / debug data
+.tools/
+test/
+tools/dev.log
+node_modules/
+
+# generated packages
+*.zip
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

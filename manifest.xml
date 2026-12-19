@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JsPlugin>
+  <ApiVersion>1.0.0</ApiVersion>
+  <Name>WpsLiveTranslate</Name>
+  <Description>实时译注：在 WPS 文字里边写英文边看中文译文，支持一键插入译文到原文下方。</Description>
+</JsPlugin>

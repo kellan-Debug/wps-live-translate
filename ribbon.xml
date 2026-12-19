@@ -1,0 +1,12 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
+    <ribbon startFromScratch="false">
+        <tabs>
+            <tab id="wltTab" label="实时译注">
+                <group id="wltGroup" label="边写边译">
+                    <button id="wltShowPane" label="实时译注面板" onAction="OnAction" getEnabled="OnGetEnabled" getImage="GetImage" size="large"/>
+                    <button id="wltOpenSettings" label="翻译设置" onAction="OnAction" getEnabled="OnGetEnabled" getImage="GetImage" size="large"/>
+                </group>
+            </tab>
+        </tabs>
+    </ribbon>
+</customUI>
