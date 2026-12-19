@@ -17,12 +17,10 @@
 
 ## 安装
 
-**这台电脑已经安装好了**——只差一步：请先保存好你正在编辑的文档，然后**完全关闭所有 WPS 窗口，再重新打开 WPS 文字**。重新打开后，在顶部最右侧找到「实时译注」→ 点击「实时译注面板」即可使用（详见下方「使用」）。
-
-如果需要重新安装、修复安装或装到另一台电脑：
+适用于 Windows 上的 WPS 文字 12.x（已在 12.1.0.30321 上实测）。
 
 1. 保存并关闭**所有** WPS 窗口。
-2. 双击项目根目录下的 `安装实时译注.cmd`（或在本目录执行 `powershell -ExecutionPolicy Bypass -File install\install.ps1`）。
+2. 下载本仓库（`Code` → `Download ZIP`）并解压。双击解压目录里的 `安装实时译注.cmd`；也可以在 PowerShell 中执行 `powershell -ExecutionPolicy Bypass -File install\install.ps1`。
 3. 重新打开 WPS 文字。若顶部出现加载项来源提示，选择允许/信任本加载项。
 4. 在顶部选项卡最右侧找到「**实时译注**」。窗口较窄时它可能被收在选项卡右侧的 `>` 箭头里。
 5. 点击「**实时译注面板**」，窗口底部就会出现译注条（第一次加载时请稍微等几秒）。
@@ -101,7 +99,6 @@ wps-live-translate/
 ├─ js/util.js, js/ribbon.js                    公共工具、功能区按钮逻辑
 ├─ ui/taskpane.html/.css/.js                   底部译注面板与翻译逻辑
 ├─ images/                                     功能区图标
-├─ release/WpsLiveTranslate_1.0.0/             发布用的加载项文件（安装脚本复制它）
 ├─ install/install.ps1, uninstall.ps1          安装/卸载脚本
 ├─ 安装实时译注.cmd / 卸载实时译注.cmd         双击入口
 ├─ docs/screenshot.png                         实际效果截图
